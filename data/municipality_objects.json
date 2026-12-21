@@ -1,0 +1,572 @@
+{
+  "mun_arecibo": {
+    "name": "Arecibo",
+    "game_group": "Arecibo",
+    "selectable": true,
+    "municipality": "Arecibo"
+  },
+  "mun_ponce": {
+    "name": "Ponce",
+    "game_group": "Ponce",
+    "selectable": true,
+    "municipality": "Ponce"
+  },
+  "mun_utuado": {
+    "name": "Utuado",
+    "game_group": "Utuado",
+    "selectable": true,
+    "municipality": "Utuado"
+  },
+  "mun_coamo": {
+    "name": "Coamo",
+    "game_group": "Coamo",
+    "selectable": true,
+    "municipality": "Coamo"
+  },
+  "mun_cabo_rojo": {
+    "name": "Cabo Rojo",
+    "game_group": "Cabo Rojo",
+    "selectable": true,
+    "municipality": "Cabo Rojo"
+  },
+  "mun_san_sebastian": {
+    "name": "San Sebastián",
+    "game_group": "San Sebastián",
+    "selectable": true,
+    "municipality": "San Sebastián"
+  },
+  "mun_salinas": {
+    "name": "Salinas",
+    "game_group": "Salinas",
+    "selectable": true,
+    "municipality": "Salinas"
+  },
+  "mun_yauco": {
+    "name": "Yauco",
+    "game_group": "Yauco",
+    "selectable": true,
+    "municipality": "Yauco"
+  },
+  "mun_adjuntas": {
+    "name": "Adjuntas",
+    "game_group": "Adjuntas",
+    "selectable": true,
+    "municipality": "Adjuntas"
+  },
+  "mun_ciales": {
+    "name": "Ciales",
+    "game_group": "Ciales",
+    "selectable": true,
+    "municipality": "Ciales"
+  },
+  "mun_guayama": {
+    "name": "Guayama",
+    "game_group": "Guayama",
+    "selectable": true,
+    "municipality": "Guayama"
+  },
+  "mun_orocovis": {
+    "name": "Orocovis",
+    "game_group": "Orocovis",
+    "selectable": true,
+    "municipality": "Orocovis"
+  },
+  "mun_lares": {
+    "name": "Lares",
+    "game_group": "Lares",
+    "selectable": true,
+    "municipality": "Lares"
+  },
+  "mun_lajas": {
+    "name": "Lajas",
+    "game_group": "Lajas",
+    "selectable": true,
+    "municipality": "Lajas"
+  },
+  "mun_rio_grande": {
+    "name": "Río Grande",
+    "game_group": "Río Grande",
+    "selectable": true,
+    "municipality": "Río Grande"
+  },
+  "mun_juana_diaz": {
+    "name": "Juana Díaz",
+    "game_group": "Juana Díaz",
+    "selectable": true,
+    "municipality": "Juana Díaz"
+  },
+  "mun_caguas": {
+    "name": "Caguas",
+    "game_group": "Caguas",
+    "selectable": true,
+    "municipality": "Caguas"
+  },
+  "mun_yabucoa": {
+    "name": "Yabucoa",
+    "game_group": "Yabucoa",
+    "selectable": true,
+    "municipality": "Yabucoa"
+  },
+  "mun_isabela": {
+    "name": "Isabela",
+    "game_group": "Isabela",
+    "selectable": true,
+    "municipality": "Isabela"
+  },
+  "mun_mayaguez": {
+    "name": "Mayagüez",
+    "game_group": "Mayagüez",
+    "selectable": true,
+    "municipality": "Mayagüez"
+  },
+  "mun_san_german": {
+    "name": "San Germán",
+    "game_group": "San Germán",
+    "selectable": true,
+    "municipality": "San Germán"
+  },
+  "mun_san_lorenzo": {
+    "name": "San Lorenzo",
+    "game_group": "San Lorenzo",
+    "selectable": true,
+    "municipality": "San Lorenzo"
+  },
+  "mun_vieques": {
+    "name": "Vieques",
+    "game_group": "Vieques",
+    "selectable": true,
+    "municipality": "Vieques"
+  },
+  "mun_cayey": {
+    "name": "Cayey",
+    "game_group": "Cayey",
+    "selectable": true,
+    "municipality": "Cayey"
+  },
+  "mun_naguabo": {
+    "name": "Naguabo",
+    "game_group": "Naguabo",
+    "selectable": true,
+    "municipality": "Naguabo"
+  },
+  "mun_moca": {
+    "name": "Moca",
+    "game_group": "Moca",
+    "selectable": true,
+    "municipality": "Moca"
+  },
+  "mun_san_juan": {
+    "name": "San Juan",
+    "game_group": "San Juan",
+    "selectable": true,
+    "municipality": "San Juan"
+  },
+  "mun_carolina": {
+    "name": "Carolina",
+    "game_group": "Carolina",
+    "selectable": true,
+    "municipality": "Carolina"
+  },
+  "mun_vega_baja": {
+    "name": "Vega Baja",
+    "game_group": "Vega Baja",
+    "selectable": true,
+    "municipality": "Vega Baja"
+  },
+  "mun_patillas": {
+    "name": "Patillas",
+    "game_group": "Patillas",
+    "selectable": true,
+    "municipality": "Patillas"
+  },
+  "mun_las_marias": {
+    "name": "Las Marías",
+    "game_group": "Las Marías",
+    "selectable": true,
+    "municipality": "Las Marías"
+  },
+  "mun_camuy": {
+    "name": "Camuy",
+    "game_group": "Camuy",
+    "selectable": true,
+    "municipality": "Camuy"
+  },
+  "mun_manati": {
+    "name": "Manatí",
+    "game_group": "Manatí",
+    "selectable": true,
+    "municipality": "Manatí"
+  },
+  "mun_humacao": {
+    "name": "Humacao",
+    "game_group": "Humacao",
+    "selectable": true,
+    "municipality": "Humacao"
+  },
+  "mun_jayuya": {
+    "name": "Jayuya",
+    "game_group": "Jayuya",
+    "selectable": true,
+    "municipality": "Jayuya"
+  },
+  "mun_bayamon": {
+    "name": "Bayamón",
+    "game_group": "Bayamón",
+    "selectable": true,
+    "municipality": "Bayamón"
+  },
+  "mun_penuelas": {
+    "name": "Peñuelas",
+    "game_group": "Peñuelas",
+    "selectable": true,
+    "municipality": "Peñuelas"
+  },
+  "mun_corozal": {
+    "name": "Corozal",
+    "game_group": "Corozal",
+    "selectable": true,
+    "municipality": "Corozal"
+  },
+  "mun_guayanilla": {
+    "name": "Guayanilla",
+    "game_group": "Guayanilla",
+    "selectable": true,
+    "municipality": "Guayanilla"
+  },
+  "mun_hatillo": {
+    "name": "Hatillo",
+    "game_group": "Hatillo",
+    "selectable": true,
+    "municipality": "Hatillo"
+  },
+  "mun_anasco": {
+    "name": "Añasco",
+    "game_group": "Añasco",
+    "selectable": true,
+    "municipality": "Añasco"
+  },
+  "mun_morovis": {
+    "name": "Morovis",
+    "game_group": "Morovis",
+    "selectable": true,
+    "municipality": "Morovis"
+  },
+  "mun_guanica": {
+    "name": "Guánica",
+    "game_group": "Guánica",
+    "selectable": true,
+    "municipality": "Guánica"
+  },
+  "mun_villalba": {
+    "name": "Villalba",
+    "game_group": "Villalba",
+    "selectable": true,
+    "municipality": "Villalba"
+  },
+  "mun_maricao": {
+    "name": "Maricao",
+    "game_group": "Maricao",
+    "selectable": true,
+    "municipality": "Maricao"
+  },
+  "mun_aguadilla": {
+    "name": "Aguadilla",
+    "game_group": "Aguadilla",
+    "selectable": true,
+    "municipality": "Aguadilla"
+  },
+  "mun_cidra": {
+    "name": "Cidra",
+    "game_group": "Cidra",
+    "selectable": true,
+    "municipality": "Cidra"
+  },
+  "mun_sabana_grande": {
+    "name": "Sabana Grande",
+    "game_group": "Sabana Grande",
+    "selectable": true,
+    "municipality": "Sabana Grande"
+  },
+  "mun_santa_isabel": {
+    "name": "Santa Isabel",
+    "game_group": "Santa Isabel",
+    "selectable": true,
+    "municipality": "Santa Isabel"
+  },
+  "mun_barranquitas": {
+    "name": "Barranquitas",
+    "game_group": "Barranquitas",
+    "selectable": true,
+    "municipality": "Barranquitas"
+  },
+  "mun_las_piedras": {
+    "name": "Las Piedras",
+    "game_group": "Las Piedras",
+    "selectable": true,
+    "municipality": "Las Piedras"
+  },
+  "mun_canovanas": {
+    "name": "Canóvanas",
+    "game_group": "Canóvanas",
+    "selectable": true,
+    "municipality": "Canóvanas"
+  },
+  "mun_aibonito": {
+    "name": "Aibonito",
+    "game_group": "Aibonito",
+    "selectable": true,
+    "municipality": "Aibonito"
+  },
+  "mun_aguas_buenas": {
+    "name": "Aguas Buenas",
+    "game_group": "Aguas Buenas",
+    "selectable": true,
+    "municipality": "Aguas Buenas"
+  },
+  "mun_aguada": {
+    "name": "Aguada",
+    "game_group": "Aguada",
+    "selectable": true,
+    "municipality": "Aguada"
+  },
+  "mun_fajardo": {
+    "name": "Fajardo",
+    "game_group": "Fajardo",
+    "selectable": true,
+    "municipality": "Fajardo"
+  },
+  "mun_ceiba": {
+    "name": "Ceiba",
+    "game_group": "Ceiba",
+    "selectable": true,
+    "municipality": "Ceiba"
+  },
+  "mun_comerio": {
+    "name": "Comerío",
+    "game_group": "Comerío",
+    "selectable": true,
+    "municipality": "Comerío"
+  },
+  "mun_gurabo": {
+    "name": "Gurabo",
+    "game_group": "Gurabo",
+    "selectable": true,
+    "municipality": "Gurabo"
+  },
+  "mun_vega_alta": {
+    "name": "Vega Alta",
+    "game_group": "Vega Alta",
+    "selectable": true,
+    "municipality": "Vega Alta"
+  },
+  "mun_naranjito": {
+    "name": "Naranjito",
+    "game_group": "Naranjito",
+    "selectable": true,
+    "municipality": "Naranjito"
+  },
+  "mun_toa_alta": {
+    "name": "Toa Alta",
+    "game_group": "Toa Alta",
+    "selectable": true,
+    "municipality": "Toa Alta"
+  },
+  "mun_guaynabo": {
+    "name": "Guaynabo",
+    "game_group": "Guaynabo",
+    "selectable": true,
+    "municipality": "Guaynabo"
+  },
+  "mun_juncos": {
+    "name": "Juncos",
+    "game_group": "Juncos",
+    "selectable": true,
+    "municipality": "Juncos"
+  },
+  "mun_luquillo": {
+    "name": "Luquillo",
+    "game_group": "Luquillo",
+    "selectable": true,
+    "municipality": "Luquillo"
+  },
+  "mun_toa_baja": {
+    "name": "Toa Baja",
+    "game_group": "Toa Baja",
+    "selectable": true,
+    "municipality": "Toa Baja"
+  },
+  "mun_dorado": {
+    "name": "Dorado",
+    "game_group": "Dorado",
+    "selectable": true,
+    "municipality": "Dorado"
+  },
+  "mun_quebradillas": {
+    "name": "Quebradillas",
+    "game_group": "Quebradillas",
+    "selectable": true,
+    "municipality": "Quebradillas"
+  },
+  "mun_trujillo_alto": {
+    "name": "Trujillo Alto",
+    "game_group": "Trujillo Alto",
+    "selectable": true,
+    "municipality": "Trujillo Alto"
+  },
+  "decor_mona": {
+    "name": "Mona",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Mayagüez"
+  },
+  "mun_maunabo": {
+    "name": "Maunabo",
+    "game_group": "Maunabo",
+    "selectable": true,
+    "municipality": "Maunabo"
+  },
+  "mun_loiza": {
+    "name": "Loíza",
+    "game_group": "Loíza",
+    "selectable": true,
+    "municipality": "Loíza"
+  },
+  "mun_barceloneta": {
+    "name": "Barceloneta",
+    "game_group": "Barceloneta",
+    "selectable": true,
+    "municipality": "Barceloneta"
+  },
+  "mun_arroyo": {
+    "name": "Arroyo",
+    "game_group": "Arroyo",
+    "selectable": true,
+    "municipality": "Arroyo"
+  },
+  "mun_florida": {
+    "name": "Florida",
+    "game_group": "Florida",
+    "selectable": true,
+    "municipality": "Florida"
+  },
+  "mun_rincon": {
+    "name": "Rincón",
+    "game_group": "Rincón",
+    "selectable": true,
+    "municipality": "Rincón"
+  },
+  "mun_hormigueros": {
+    "name": "Hormigueros",
+    "game_group": "Hormigueros",
+    "selectable": true,
+    "municipality": "Hormigueros"
+  },
+  "mun_culebra": {
+    "name": "Culebra",
+    "game_group": "Culebra",
+    "selectable": true,
+    "municipality": "Culebra"
+  },
+  "mun_catano": {
+    "name": "Cataño",
+    "game_group": "Cataño",
+    "selectable": true,
+    "municipality": "Cataño"
+  },
+  "mun_culebra_cay_80": {
+    "name": "Culebra",
+    "game_group": "Culebra",
+    "selectable": true,
+    "municipality": "Culebra"
+  },
+  "decor_caja_de_muertos": {
+    "name": "Caja de Muertos",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Ponce"
+  },
+  "decor_desecheo": {
+    "name": "Desecheo",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Mayagüez"
+  },
+  "mun_culebra_cay_83": {
+    "name": "Culebra",
+    "game_group": "Culebra",
+    "selectable": true,
+    "municipality": "Culebra"
+  },
+  "mun_ceiba_cay_84": {
+    "name": "Ceiba",
+    "game_group": "Ceiba",
+    "selectable": true,
+    "municipality": "Ceiba"
+  },
+  "mun_culebra_cay_85": {
+    "name": "Culebra",
+    "game_group": "Culebra",
+    "selectable": true,
+    "municipality": "Culebra"
+  },
+  "mun_culebra_cay_86": {
+    "name": "Culebra",
+    "game_group": "Culebra",
+    "selectable": true,
+    "municipality": "Culebra"
+  },
+  "decor_cay_87": {
+    "name": "Cay 87",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Fajardo"
+  },
+  "mun_culebra_cay_88": {
+    "name": "Culebra",
+    "game_group": "Culebra",
+    "selectable": true,
+    "municipality": "Culebra"
+  },
+  "mun_ceiba_cay_89": {
+    "name": "Ceiba",
+    "game_group": "Ceiba",
+    "selectable": true,
+    "municipality": "Ceiba"
+  },
+  "decor_monito": {
+    "name": "Monito",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Mayagüez"
+  },
+  "decor_cay_91": {
+    "name": "Cay 91",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Humacao"
+  },
+  "mun_ceiba_cay_92": {
+    "name": "Ceiba",
+    "game_group": "Ceiba",
+    "selectable": true,
+    "municipality": "Ceiba"
+  },
+  "decor_cay_93": {
+    "name": "Cay 93",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Fajardo"
+  },
+  "decor_cay_94": {
+    "name": "Cay 94",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Fajardo"
+  },
+  "decor_cay_95": {
+    "name": "Cay 95",
+    "game_group": null,
+    "selectable": false,
+    "municipality": "Fajardo"
+  }
+}
