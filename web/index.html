@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puerto Rico 3D Map</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #20242b;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+
+<div id="game-ui" style="
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    z-index: 10;
+    pointer-events: none;
+">
+    <h2 id="question">Loading map...</h2>
+    <p id="progress">Progress: 0 / 78</p>
+    <p id="feedback"></p>
+</div>
+
+<script type="module">
+
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // Scene
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x20242b);
+
+    // Camera
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        window.innerWidth / window.innerHeight,
+        0.001,
+        1000
+    );
+
+    camera.position.set(0, 10, 12);
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({
+        antialias: true
+    });
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    // Mouse controls
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    // Lighting
+    const ambientLight = new THREE.HemisphereLight(
+        0xffffff, 0x888888, 2
+    );
+    scene.add(ambientLight);
+
+    const light = new THREE.DirectionalLight(0xffffff, 3);
+    light.position.set(3, 5, 4);
+    scene.add(light);
+
+    // Load Puerto Rico
+    const loader = new GLTFLoader();
+
+    loader.load(
+        './assets/puerto_rico_export.glb',
+
+        function (gltf) {
+            const map = gltf.scene;
+
+            const municipalities = {};
+            const clickableMeshes = [];
+
+            // Associate separate islands with municipalities
+            const islandOwners = {
+                decor_mona: "mayaguez",
+                decor_monito: "mayaguez",
+                decor_desecheo: "mayaguez"
+            };
+
+            // Organize the meshes
+            map.traverse((object) => {
+                if (!object.isMesh) return;
+
+                // Give each mesh its own white material
+                object.material = new THREE.MeshStandardMaterial({
+                    color: 0xffffff,
+                    roughness: 0.8
+                });
+
+                let municipality;
+
+                if (object.name.startsWith("mun_")) {
+                    municipality = object.name
+                        .replace(/^mun_/, "")
+                        .replace(/_cay_\d+$/, "");
+                } else {
+                    municipality = islandOwners[object.name];
+                }
+
+                if (!municipality) return;
+
+                object.userData.municipality = municipality;
+
+                if (!municipalities[municipality]) {
+                    municipalities[municipality] = [];
+                }
+
+                municipalities[municipality].push(object);
+                clickableMeshes.push(object);
+            });
+            
+
+            // Game state
+            const remaining = Object.keys(municipalities);
+            const total = remaining.length;
+            const completed = new Set();
+
+            let target = null;
+
+            const question = document.getElementById("question");
+            const progress = document.getElementById("progress");
+            const feedback = document.getElementById("feedback");
+
+            
+        function formatName(name) {
+            const specialNames = {
+                "aguas_buenas": "Aguas Buenas",
+                "anasco": "Añasco",
+                "bayamon": "Bayamón",
+                "canovanas": "Canóvanas",
+                "catano": "Cataño",
+                "comerio": "Comerío",
+                "guanica": "Guánica",
+                "juana_diaz": "Juana Díaz",
+                "las_marias": "Las Marías",
+                "loiza": "Loíza",
+                "manati": "Manatí",
+                "mayaguez": "Mayagüez",
+                "penuelas": "Peñuelas",
+                "rincon": "Rincón",
+                "rio_grande": "Río Grande",
+                "san_german": "San Germán",
+                "san_sebastian": "San Sebastián"
+            };
+
+    return specialNames[name] || name
+        .split("_")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+}
+
+
+            function nextQuestion() {
+                if (remaining.length === 0) {
+                    target = null;
+                    question.textContent = "Game completed!";
+                    feedback.textContent = "You found every municipality!";
+                    feedback.style.color = "#22c55e";
+                    return;
+                }
+
+                const index = Math.floor(Math.random() * remaining.length);
+                target = remaining[index];
+
+                question.textContent = "Find: " + formatName(target);
+            }
+
+            function updateProgress() {
+                progress.textContent = `Progress: ${completed.size} / ${total}`;
+            }
+
+            updateProgress();
+            nextQuestion();
+
+
+            // Mouse interaction
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+
+            let startX = 0;
+            let startY = 0;
+
+            renderer.domElement.addEventListener("pointerdown", (event) => {
+                startX = event.clientX;
+                startY = event.clientY;
+            });
+
+            renderer.domElement.addEventListener("pointerup", (event) => {
+                if (event.button !== 0) return;
+
+                // Ignore camera dragging
+                const distance = Math.hypot(
+                    event.clientX - startX,
+                    event.clientY - startY
+                );
+
+                if (distance > 5) return;
+
+                const rect = renderer.domElement.getBoundingClientRect();
+
+                mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+                raycaster.setFromCamera(mouse, camera);
+
+                const hits = raycaster.intersectObjects(clickableMeshes, false);
+
+                
+                if (hits.length > 0 && target !== null) {
+                    const municipality = hits[0].object.userData.municipality;
+
+                    // Ignore already completed municipalities
+                    if (completed.has(municipality)) return;
+
+                    if (municipality === target) {
+
+                        // Correct answer
+                        completed.add(municipality);
+
+                        municipalities[municipality].forEach((mesh) => {
+                            mesh.material.color.set(0x22c55e);
+                        });
+
+                        feedback.textContent = "Correct!";
+                        feedback.style.color = "#22c55e";
+
+                        remaining.splice(remaining.indexOf(municipality), 1);
+
+                        updateProgress();
+                        nextQuestion();
+
+                    } else {
+
+                        // Incorrect answer
+                        municipalities[municipality].forEach((mesh) => {
+                            mesh.material.color.set(0xef4444);
+                        });
+
+                        feedback.textContent = "Try again!";
+                        feedback.style.color = "#ef4444";
+
+                        // Return to white after 700 milliseconds
+                        setTimeout(() => {
+                            if (!completed.has(municipality)) {
+                                municipalities[municipality].forEach((mesh) => {
+                                    mesh.material.color.set(0xffffff);
+                                });
+                            }
+                        }, 700);
+                    }
+}
+            });
+
+            console.log("Total municipalities:", Object.keys(municipalities).length);
+
+
+            scene.add(map);
+
+            // Center and resize the map
+            const box = new THREE.Box3().setFromObject(map);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+
+            const scale = 10 / Math.max(size.x, size.y, size.z);
+
+            const group = new THREE.Group();
+            scene.add(group);
+            group.add(map);
+
+            group.scale.setScalar(scale);
+            group.position.copy(center).multiplyScalar(-scale);
+
+            // Camera positioning
+            camera.position.set(0, 10, 12);
+            controls.target.set(0, 0, 0);
+            controls.update();
+
+            console.log('Puerto Rico map loaded successfully!');
+        },
+
+        undefined,
+
+        function (error) {
+            console.error('Error loading map:', error);
+        }
+    );
+
+    // Resize window
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation loop
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+</script>
+</body>
+</html>
